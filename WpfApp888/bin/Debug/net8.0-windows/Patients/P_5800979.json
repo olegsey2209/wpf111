@@ -1,0 +1,16 @@
+{
+  "Id": 5800979,
+  "Name": "иван",
+  "LastName": "иванов",
+  "MiddleName": "иванович",
+  "Birthday": "11.03.2001",
+  "PhoneNumber": "89221578934",
+  "AppointmentStories": [
+    {
+      "Date": "23.10.2025",
+      "DoctorId": 11157,
+      "Diagnosis": "рак",
+      "Recomendations": "спать"
+    }
+  ]
+}

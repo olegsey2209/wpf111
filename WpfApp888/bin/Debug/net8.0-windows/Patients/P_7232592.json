@@ -1,0 +1,22 @@
+{
+  "Id": 7232592,
+  "Name": "sdfsdf",
+  "LastName": "BDfyjd",
+  "MiddleName": "sfgsdf",
+  "Birthday": "09.11.1978",
+  "PhoneNumber": "88656522155",
+  "AppointmentStories": [
+    {
+      "Date": "27.10.2025",
+      "DoctorId": 93555,
+      "Diagnosis": "катаракта",
+      "Recomendations": "ничего"
+    },
+    {
+      "Date": "21.07.2025",
+      "DoctorId": 93555,
+      "Diagnosis": "оара",
+      "Recomendations": "лворавра"
+    }
+  ]
+}

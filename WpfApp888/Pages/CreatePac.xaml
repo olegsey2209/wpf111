@@ -1,0 +1,90 @@
+﻿<Page x:Class="WpfApp888.Pages.CreatePac"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfApp888.Pages"
+      xmlns:validators="clr-namespace:WpfApp888.ValidationRules" 
+      xmlns:wpfapp888="clr-namespace:WpfApp888" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+     
+      Title="CreatePac"
+       Background="{DynamicResource WindowBackground}">
+
+    <Grid>
+        <StackPanel Style="{StaticResource CenteredForm}">
+            <TextBlock Text="Фамилия:" />
+            <TextBox x:Name="Lastt" Style="{StaticResource MaterialDesignFloatingHintTextBox}" >
+            <TextBox.Text>
+                    <Binding Path="LastName" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                    <Binding.ValidationRules>
+                        <validators:NameRule ValidatesOnTargetUpdated="True"/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+            </TextBox>
+            <ItemsControl Style="{StaticResource ValidationErrorsStyle}"
+ItemsSource="{Binding ElementName=Lastt, Path=(Validation.Errors)}"/>
+
+            <TextBlock Text="Имя:" />
+
+            <TextBox x:Name="NAmme" Style="{StaticResource MaterialDesignFloatingHintTextBox}">
+                <TextBox.Text>
+                        <Binding Path="Name" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                        <Binding.ValidationRules>
+                            <validators:NameRule ValidatesOnTargetUpdated="True"/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Style="{StaticResource ValidationErrorsStyle}"
+ItemsSource="{Binding ElementName=NAmme, Path=(Validation.Errors)}"/>
+
+            <TextBlock Text="Отчество:" />
+
+            <TextBox x:Name="Midlemme" Style="{StaticResource MaterialDesignFloatingHintTextBox}" >
+                <TextBox.Text>
+                    <Binding Path="MiddleName" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                        <Binding.ValidationRules>
+                            <validators:NameRule ValidatesOnTargetUpdated="True"/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Style="{StaticResource ValidationErrorsStyle}"
+ItemsSource="{Binding ElementName=Midlemme, Path=(Validation.Errors)}"/>
+
+            <TextBlock Text="Дата рождения:"/>
+
+            <TextBox x:Name="Birthdayjf" Style="{StaticResource MaterialDesignFloatingHintTextBox}">
+                <TextBox.Text>
+                    <Binding Path="Birthday" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                        <Binding.ValidationRules>
+                            <validators:DateRule ValidatesOnTargetUpdated="True"/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Style="{StaticResource ValidationErrorsStyle}"
+ItemsSource="{Binding ElementName=Birthdayjf, Path=(Validation.Errors)}"/>
+
+            <TextBlock Text="Телефон:"/>
+
+            <TextBox x:Name="PhoneNumberff" Style="{StaticResource MaterialDesignFloatingHintTextBox}">
+                <TextBox.Text>
+                    <Binding Path="PhoneNumber" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                        <Binding.ValidationRules>
+                            <validators:PhoneNumberRule ValidatesOnTargetUpdated="True"/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Style="{StaticResource ValidationErrorsStyle}"
+ItemsSource="{Binding ElementName=PhoneNumberff, Path=(Validation.Errors)}"/>
+
+            <Button Content="Создать" Click="AddPatient_Click2" Style="{StaticResource PrimaryButton}"/>
+            <Button Content="Назад" Click="BackButton_Click" Style="{StaticResource SecondaryButton}"/>
+        </StackPanel>
+    </Grid>
+</Page>
